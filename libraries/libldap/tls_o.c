@@ -52,6 +52,10 @@
 #define ASN1_STRING_data(x)	ASN1_STRING_get0_data(x)
 #endif
 
+#if OPENSSL_VERSION_NUMBER >= 0x40100000L
+#define ASN1_STRING_length(x)	((int) ASN1_STRING_get_length(x))
+#endif
+
 #if OPENSSL_VERSION_MAJOR >= 3
 #define ERR_get_error_line( a, b )	ERR_get_error_all( a, b, NULL, NULL, NULL )
 #ifndef SSL_get_peer_certificate
